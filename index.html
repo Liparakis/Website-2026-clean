@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="el">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+    <title>Mini e-shop</title>
+    <link rel="stylesheet" href="src/css/style.css"/>
+
+    <script defer src="src/js/dom.js"></script>
+    <script defer src="src/js/products/samples.js"></script>
+    <script defer src="src/js/products/images.js"></script>
+    <script defer src="src/js/products/product.js"></script>
+    <script defer src="src/js/products/store.js"></script>
+    <script defer src="src/js/products/filter.js"></script>
+    <script defer src="src/js/products/row.js"></script>
+    <script defer src="src/js/products/table.js"></script>
+    <script defer src="src/js/products/notice.js"></script>
+    <script defer src="src/js/products/editor.js"></script>
+    <script defer src="src/js/registration/customers.js"></script>
+    <script defer src="src/js/registration/rules.js"></script>
+    <script defer src="src/js/registration/registration.js"></script>
+    <script defer src="src/js/logic.js"></script>
+</head>
+<body>
+<header>
+    <nav>
+        <strong class="brand">e-shop</strong>
+        <button class="active" id="inventory">Προϊόντα</button>
+        <button id="signup">Εγγραφή πελάτη</button>
+    </nav>
+</header>
+<main>
+    <section id="products">
+        <div class="heading">
+            <h1>Προϊόντα</h1>
+            <div class="actions">
+                <button id="add">＋ Προσθήκη</button>
+                <button id="restore-all" class="secondary" disabled>Επαναφορά όλων</button>
+            </div>
+        </div>
+        <div class="toolbar">
+            <label for="search">Αναζήτηση
+                <input id="search" type="search" placeholder="Αναζήτηση προϊόντος ή κατηγορίας"/>
+            </label>
+            <label for="category-filter">Κατηγορία
+                <select id="category-filter"></select>
+            </label>
+        </div>
+        <table>
+            <thead>
+                <tr>
+                    <th><button data-sort="name">Όνομα</button></th>
+                    <th><button data-sort="category">Κατηγορία</button></th>
+                    <th><button data-sort="price">Τιμή</button></th>
+                    <th><button data-sort="stock">Απόθεμα</button></th>
+                    <th>Ενέργειες</th>
+                </tr>
+            </thead>
+            <tbody id="product-rows"></tbody>
+        </table>
+        <p id="empty" hidden>Δεν βρέθηκαν προϊόντα</p>
+        <div class="pager" id="pager">
+            <button class="secondary" id="prev" aria-label="Προηγούμενη">←</button>
+            <span id="page"></span>
+            <button class="secondary" id="next" aria-label="Επόμενη">→</button>
+        </div>
+        <dialog aria-labelledby="editor-title">
+            <h2 id="editor-title"></h2>
+            <form id="product-form" class="panel">
+                <label>Όνομα<input name="name" pattern=".*\S.*" maxlength="80" required/></label>
+                <label>Κατηγορία<input name="category" pattern=".*\S.*" maxlength="80" required/></label>
+                <label>Τιμή (€)<input name="price" type="number" min="0" step="0.01" required/></label>
+                <label>Διαθεσιμότητα (τεμ.)<input name="stock" type="number" min="0" step="1" required/></label>
+                <div class="actions">
+                    <button id="product-submit">Προσθήκη</button>
+                    <button type="button" id="product-cancel" class="secondary">Ακύρωση</button>
+                </div>
+            </form>
+        </dialog>
+        <div id="notice" role="status" hidden>
+            <span id="notice-message"></span>
+            <button type="button" id="undo" hidden>Αναίρεση</button>
+        </div>
+    </section>
+    <section hidden id="register">
+        <h2>Εγγραφή πελάτη</h2>
+
+        <form id="register-form" class="panel" novalidate>
+            <label>Όνομα
+                <input name="firstName" required pattern="[Α-Ω]+(?:[ \-][Α-Ω]+)*"/>
+                <small class="hint"></small>
+            </label>
+            <label>Επώνυμο
+                <input name="lastName" required pattern="[Α-Ω]+(?:[ \-][Α-Ω]+)*"/>
+                <small class="hint"></small>
+            </label>
+            <label>Email
+                <input name="email" type="email" required/>
+                <small class="hint"></small>
+            </label>
+            <label>Ρόλος
+                <select name="role" required>
+                    <option value="">Επιλέξτε...</option>
+                    <option>User</option>
+                    <option>Admin</option>
+                </select>
+                <small class="hint"></small>
+            </label>
+            <label>Ημερομηνία εγγραφής
+                <input id="customer-registeredAt" name="registeredAt" type="date" required readonly/>
+                <small class="hint"></small>
+            </label>
+            <label>Κωδικός
+                <input id="customer-password" name="password" type="password" autocomplete="new-password" required
+                       minlength="8"/>
+                <small class="hint"></small>
+            </label>
+            <ul id="password-rules" class="rules"></ul>
+            <label>Επιβεβαίωση κωδικού
+                <input id="customer-confirm" name="confirm" type="password" autocomplete="new-password" required/>
+                <small class="hint"></small>
+            </label>
+            <button>Εγγραφή</button>
+        </form>
+        <p id="register-status" class="status" role="status"></p>
+    </section>
+</main>
+<footer>e-shop · Διαχείριση προϊόντων και εγγραφή πελατών</footer>
+</body>
+</html>
