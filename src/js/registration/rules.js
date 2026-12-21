@@ -56,7 +56,7 @@ class RegistrationRules {
         }
 
         if (field.validity.patternMismatch) {
-            return 'Κεφαλαία ελληνικά χωρίς τόνους, π.χ. ΓΙΩΡΓΟΣ ή ΑΝΝΑ-ΜΑΡΙΑ';
+            return 'Κεφαλαία ελληνικά χωρίς τόνους, π.χ. ΜΑΡΙΑ ή ΠΑΠΑΔΟΠΟΥΛΟΥ';
         }
 
         if (field.name === 'email') {
