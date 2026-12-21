@@ -41,7 +41,7 @@ class ProductImages {
     static GetImagePath(name) {
         const sample = SampleProducts.find(item => item.name === name);
         const image = sample?.image ?? 'parcel';
-        return 'src/assets/products/' + image + '.svg';
+        return 'assets/products/' + image + '.svg';
     }
 }
 
