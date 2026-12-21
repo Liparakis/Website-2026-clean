@@ -1,4 +1,7 @@
-// Use a parcel image for products outside the sample list
+/**
+ * Finds the image for a product.
+ * Sample products have their own icon, any other product gets the parcel.
+ */
 class ProductImages {
     static GetImagePath(name) {
         const sample = SampleProducts.find(item => item.name === name);

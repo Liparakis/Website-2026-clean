@@ -1,4 +1,6 @@
-// Build a row and connect its buttons to the editor
+/**
+ * Builds one table row with the image, the product data and its buttons.
+ */
 class ProductRow {
     static PriceFormat = new Intl.NumberFormat('el-GR', {
         style: 'currency',

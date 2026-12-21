@@ -1,4 +1,7 @@
-// Keep the product id when editing or loading saved data
+/**
+ * One product of the shop.
+ * The id stays the same when the product is edited or loaded from storage.
+ */
 class Product {
     constructor(name, category, price, stock, id = crypto.randomUUID()) {
         this.id = id;
@@ -8,6 +11,9 @@ class Product {
         this.stock = Number(stock);
     }
 
+    /**
+     * Turns a saved record back into a Product.
+     */
     static FromRecord(record) {
         return new Product(record.name, record.category, record.price, record.stock, record.id);
     }

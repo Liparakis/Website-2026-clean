@@ -1,6 +1,14 @@
-// Save the inventory and deleted products in local storage
+/**
+ * Keeps the product list and saves it to localStorage.
+ * Deleted products go to a separate list so they can be restored.
+ */
 class ProductStore {
+    /**
+     * Loads the saved products, or the samples on the first visit.
+     * An empty saved list stays empty; the samples do not come back.
+     */
     constructor() {
+        /** @type {{product: Product, index: number}[]} */
         this.Removed = JSON.parse(localStorage.getItem('removedProducts')) ?? [];
         const saved = localStorage.getItem('products');
         const records = saved === null ? SampleProducts : JSON.parse(saved);
@@ -31,6 +39,10 @@ class ProductStore {
         this.Save();
     }
 
+    /**
+     * Deletes a product and remembers where it was.
+     * UndoDelete uses that position to put it back in the same place.
+     */
     Remove(product) {
         const index = this.FindIndex(product);
         this.Removed.push({ product, index });
@@ -38,7 +50,9 @@ class ProductStore {
         this.Save();
     }
 
-    // Only the most recent deletion can be undone from the message
+    /**
+     * Puts back the most recently deleted product.
+     */
     UndoDelete() {
         const entry = this.Removed.pop();
         this.Products.splice(entry.index, 0, entry.product);

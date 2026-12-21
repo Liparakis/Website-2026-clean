@@ -40,7 +40,8 @@ td:nth-child(4) {
 }
 
 td img {
-    width: 60px;
+    width: 48px;
+    padding: 10px;
     border-radius: 7px;
     vertical-align: middle;
     background: linear-gradient(130deg, white, var(--muted));
@@ -126,7 +127,8 @@ tbody tr:hover {
     }
 
     td img {
-        width: 45px;
+        width: 40px;
+        padding: 8px;
         margin-right: 8px;
     }
 }

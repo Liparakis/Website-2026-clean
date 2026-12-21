@@ -1,8 +1,12 @@
-// Use one dialog for new and existing products
+/**
+ * Adds, edits, deletes and restores products.
+ * One dialog is used for both adding and editing, only the title and button text change.
+ */
 class ProductEditor {
     constructor(store, table) {
         this.Store = store;
         this.Table = table;
+        /** @type {Product|null} */
         this.CurrentProduct = null;
 
         this.Dialog = document.querySelector('dialog');
@@ -38,6 +42,10 @@ class ProductEditor {
         this.Dialog.showModal();
     }
 
+    /**
+     * Builds a Product from the form fields.
+     * When editing the old id is cached so the store can replace the right product.
+     */
     ReadProduct() {
         const fields = new FormData(this.Form);
         return new Product(
@@ -66,6 +74,10 @@ class ProductEditor {
         this.Table.Refresh();
     }
 
+    /**
+     * Deletes a product after a confirmation and shows a message with undo.
+     * The undo brings the product back on the same page and category.
+     */
     Delete(product) {
         const confirmed = confirm('Διαγραφή «' + product.name + '»;');
 
@@ -73,7 +85,7 @@ class ProductEditor {
             return;
         }
 
-        // Keep the current view in case the last row or category disappears
+        // save the current view before the row or its category disappears
         const page = this.Table.CurrentPage;
         const category = this.Table.CategoryField.value;
         this.Store.Remove(product);
@@ -88,6 +100,10 @@ class ProductEditor {
         });
     }
 
+    /**
+     * Brings back every deleted product.
+     * The filters are cleared so the restored products are not hidden.
+     */
     RestoreAll() {
         this.Store.RestoreAll();
         this.RestoreButton.disabled = true;

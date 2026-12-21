@@ -1,4 +1,7 @@
-// Connect the product table and registration form to the navigation
+/**
+ * Starts the shop and switches between the two tabs.
+ * Every part is created once here and shares the same product store.
+ */
 class ShopApp {
     constructor() {
         this.Store = new ProductStore();
@@ -18,6 +21,9 @@ class ShopApp {
         this.Registration.Start();
     }
 
+    /**
+     * Shows the registration tab when visible is true, otherwise the products tab.
+     */
     ShowRegistration(visible) {
         Page.GetElement('products').hidden = visible;
         Page.GetElement('register').hidden = !visible;

@@ -1,4 +1,7 @@
-// Store customer profiles and check for duplicate emails
+/**
+ * Keeps the registered customers in localStorage.
+ * Used to reject an email that is already registered.
+ */
 class CustomerStore {
     constructor() {
         this.Customers = JSON.parse(localStorage.getItem('customers') ?? '[]');

@@ -1,4 +1,7 @@
-// Display one page of the filtered inventory
+/**
+ * Shows the products as a table with search, filter, sorting and pages.
+ * Eight products per page.
+ */
 class ProductTable {
     static PageSize = 8;
 
@@ -18,10 +21,10 @@ class ProductTable {
     Start(editor) {
         this.Editor = editor;
 
-        this.SearchField.oninput = () => this.ShowPage(1);
+        this.SearchField.oninput    = () => this.ShowPage(1);
         this.CategoryField.onchange = () => this.ShowPage(1);
         this.PreviousButton.onclick = () => this.ShowPage(this.CurrentPage - 1);
-        this.NextButton.onclick = () => this.ShowPage(this.CurrentPage + 1);
+        this.NextButton.onclick     = () => this.ShowPage(this.CurrentPage + 1);
 
         for (const button of this.SortButtons) {
             button.onclick = () => {
@@ -39,6 +42,10 @@ class ProductTable {
         this.CurrentPage = 1;
     }
 
+    /**
+     * Redraws the table after the products change.
+     * Rebuilds the category list and keeps the selected category if it still exists.
+     */
     Refresh(page = this.CurrentPage, selected = this.CategoryField.value) {
         this.CategoryField.replaceChildren(new Option('Όλες οι κατηγορίες', ''));
 
@@ -54,6 +61,9 @@ class ProductTable {
         this.ShowPage(page);
     }
 
+    /**
+     * Draws one page of the filtered and sorted products.
+     */
     ShowPage(pageNumber) {
         const products = this.Filter.GetMatchingProducts(
             this.Store.Products,
@@ -63,7 +73,7 @@ class ProductTable {
 
         const pageCount = Math.max(1, Math.ceil(products.length / ProductTable.PageSize));
 
-        // Deleting the last row can remove a whole page
+        // deleting the last row can remove a whole page, so stay inside the range
         this.CurrentPage = Math.max(1, Math.min(pageNumber, pageCount));
 
         this.DrawRows(products);

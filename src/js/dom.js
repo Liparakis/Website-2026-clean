@@ -1,4 +1,7 @@
-// Find the controls used by each screen
+/**
+ * Shortcuts for finding page elements by id.
+ * GetInput, GetSelect and GetButton only search that kind of element.
+ */
 class Page {
     static GetElement(id) {
         return document.getElementById(id);

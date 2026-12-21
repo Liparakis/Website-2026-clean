@@ -1,4 +1,6 @@
-// Show one message at a time with an optional undo button
+/**
+ * The short message at the bottom of the screen.
+ */
 class ProductNotice {
     constructor() {
         this.Container = Page.GetElement('notice');
@@ -7,8 +9,12 @@ class ProductNotice {
         this.Timer = 0;
     }
 
+    /**
+     * Shows a message for 2.5 seconds.
+     * With an undo action it also shows the undo button and stays for 6 seconds.
+     */
     Show(message, undo = null) {
-        // Stop the previous timer from hiding a newer message
+        // a new message cancels the old timer so it is not hidden early
         clearTimeout(this.Timer);
         this.Message.textContent = message;
         this.UndoButton.hidden = !undo;
