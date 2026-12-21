@@ -41,11 +41,9 @@ flowchart LR
 ## Δομή
 
 ```text
-index.html           Η σελίδα και οι φόρμες
-src/css/             Στυλ (style.css, forms.css, table.css)
-src/js/logic.js      Εκκίνηση της εφαρμογής
-src/js/products/     Προϊόντα: αποθήκευση, πίνακας, φόρμα
-src/js/registration/ Εγγραφή πελάτη και κανόνες
-src/assets/          Εικονίδια προϊόντων
-screenshots.pdf      Στιγμιότυπα χρήσης
+index.html          Η σελίδα και οι φόρμες
+src/css/style.css   Όλα τα στυλ
+src/js/logic.js     Όλη η JavaScript
+src/assets/         Εικονίδια προϊόντων
+screenshots.pdf     Στιγμιότυπα χρήσης
 ```
